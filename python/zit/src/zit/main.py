@@ -15,9 +15,9 @@ class ZIT:
             for result in results:
                 ZIT.show_results(result)
         elif isinstance(results, (dict, str, int)):
-            pprint(results)
+            pprint(results, expand_all=True)
         else:
-            raise pprint(f"Unexpected type: {type(results)}")
+            pprint(f"Unexpected type: {type(results)}")
 
 
     @app.command()
