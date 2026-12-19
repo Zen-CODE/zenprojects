@@ -5,6 +5,7 @@ requires-python = ">=3.12"
 dependencies = [
     "typer==0.29.3",
     "python-mpd2==3.1.1",
+    "rich==15.0.0"
 ]
 
 [project.scripts]
