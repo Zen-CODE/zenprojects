@@ -10,7 +10,7 @@ MUSIC_DIR = "/home/richard/Zen/Music/"
 
 
 class ZenMPD(MPDCore):
-    version: str = "0.5"
+    version: str = "0.6"
 
     @staticmethod
     def _get_library_files(folder: str, existing: list | None = None) -> list[str]:
@@ -200,6 +200,16 @@ class ZenMPD(MPDCore):
             playlist_info = client.playlistinfo()
             current_id = client.currentsong().get("id")
             return playlist_info, current_id
+
+    @staticmethod
+    def repeat_on() -> None:
+        with get_mpd_client() as client:
+            client.repeat(1)
+
+    @staticmethod
+    def repeat_off() -> None:
+        with get_mpd_client() as client:
+            client.repeat(0)
 
     @staticmethod
     def disconnect_client():

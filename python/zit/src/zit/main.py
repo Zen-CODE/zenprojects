@@ -1,6 +1,7 @@
 import typer
 from external.zenmpd import ZenMPD
 from rich.pretty import pprint
+import httpx
 
 
 class ZIT:
@@ -9,6 +10,7 @@ class ZIT:
     app = typer.Typer(help="zit - Zen's Interactive Terminal for a silly geek")
 
 
+    @staticmethod
     def show_results(results: any) -> None:
         """Display the results of our command"""
         if isinstance(results, (tuple, list)):
@@ -19,6 +21,15 @@ class ZIT:
         else:
             pprint(f"Unexpected type: {type(results)}")
 
+    @staticmethod
+    def get_wcg_stats():
+        """Show World COmpute Grid stats"""
+        verification_code = "01845b06637f534840e4af428f555729"
+        member_name = "zenkey.zencode@gmail.com"
+        url = f"https://www.worldcommunitygrid.org/api/members/{member_name}"\
+            f"/results?code={verification_code}"
+        return httpx.get(url).json()
+        
 
     @app.command()
     def run(command: list[str]) -> None:
@@ -33,6 +44,8 @@ class ZIT:
                         results = function(command[2])
                     case _:
                         results = [f"mpd: Unrecognised commands {command}"]
+            case "wcg":
+                results = ZIT.get_wcg_stats()
             case _:
                 results = [f"Unrecognised command {command[0]}"]
 
