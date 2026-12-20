@@ -2,6 +2,8 @@ import typer
 from external.zenmpd import ZenMPD
 from rich.pretty import pprint
 import httpx
+from rich.json import JSON
+from rich.console import Console
 
 
 class ZIT:
@@ -17,9 +19,11 @@ class ZIT:
             for result in results:
                 ZIT.show_results(result)
         elif isinstance(results, (dict, str, int)):
-            pprint(results, expand_all=True)
+            Console().print(JSON.from_data(results))
+        elif results is None:
+            print("❇️")
         else:
-            pprint(f"Unexpected type: {type(results)}")
+            print(f"Unexpected type: {type(results)}")
 
     @staticmethod
     def get_wcg_stats():
